@@ -39,7 +39,7 @@ and then:
 
 .. code:: console
 
-    $ cp -b <mistral-dashboard>/mistraldashboard/enabled/_50_mistral.py <horizon>/openstack_dashboard/local/enabled/_50_mistral.py
+    $ cp -b <mistral-dashboard>/mistraldashboard/enabled/*.py <horizon>/openstack_dashboard/local/enabled/
 
 Since Mistral only supports Identity v3, you must ensure that the dashboard
 points the proper OPENSTACK_KEYSTONE_URL in <horizon>/openstack_dashboard/local/local_settings.py file::

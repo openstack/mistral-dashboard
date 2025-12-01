@@ -14,7 +14,36 @@
 #    under the License.
 
 from horizon.test.settings import *  # noqa
+from horizon.test.settings import settings_utils  # noqa
 from openstack_dashboard.test.settings import *  # noqa
+from openstack_dashboard.test.settings import HORIZON_CONFIG  # noqa
 
-INSTALLED_APPS = list(INSTALLED_APPS)  # noqa: F405
-INSTALLED_APPS.append('mistraldashboard')
+import mistraldashboard.enabled  # noqa: E402
+import openstack_dashboard.enabled  # noqa: E402
+
+
+INSTALLED_APPS = (
+    'django.contrib.contenttypes',
+    'django.contrib.auth',
+    'django.contrib.sessions',
+    'django.contrib.staticfiles',
+    'django.contrib.messages',
+    'django.contrib.humanize',
+    'openstack_auth',
+    'compressor',
+    'horizon',
+    'openstack_dashboard',
+)
+
+
+INSTALLED_APPS = list(INSTALLED_APPS)
+
+
+settings_utils.update_dashboards(
+    [
+        openstack_dashboard.enabled,
+        mistraldashboard.enabled,
+    ],
+    HORIZON_CONFIG,
+    INSTALLED_APPS,
+)

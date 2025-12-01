@@ -1,0 +1,11 @@
+---
+upgrade:
+  - |
+    The Mistral panels are no longer a separate top-level ``Workflow``
+    dashboard. They are now registered in a ``Workflow`` panel group under
+    the ``Project`` dashboard, and their URLs moved from ``/mistral/...`` to
+    ``/project/...``. The single ``_50_mistral.py`` enabled file has been
+    replaced by ``_4310_mistral_panel_group.py`` and
+    ``_4311_mistral_workbooks.py`` to ``_4317_mistral_cron_triggers.py``.
+    Remove ``_50_mistral.py`` from Horizon's ``local/enabled`` directory and
+    copy all files from ``mistraldashboard/enabled/`` in its place.

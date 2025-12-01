@@ -331,7 +331,7 @@ function run_tests_all {
   fi
   ${command_wrapper} ${coverage_run} $root/manage.py test mistraldashboard --settings=mistraldashboard.test.settings $testopts
   # get results of the Horizon tests
-  TUSKAR_UI_RESULT=$?
+  UI_RESULT=$?
 
   if [ $with_coverage -eq 1 ]; then
     echo "Generating coverage reports"
@@ -348,7 +348,7 @@ function run_tests_all {
     PEP8_RESULT=$?
   fi
 
-  TEST_RESULT=$(($TUSKAR_UI_RESULT || $PEP8_RESULT))
+  TEST_RESULT=$(($UI_RESULT || $PEP8_RESULT))
   if [ $TEST_RESULT -eq 0 ]; then
     echo "Tests completed successfully."
   else
